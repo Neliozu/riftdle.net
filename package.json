@@ -1,0 +1,10 @@
+{
+  "name": "riftdle",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Riftdle – Guess the Pro (Vercel + Neon Postgres)",
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.0"
+  }
+}
