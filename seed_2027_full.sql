@@ -133,11 +133,11 @@ INSERT INTO player_pool (player_name, league, team, role, nationality, birth_yea
   ('Andil',       'LCK', 'Nongshim',       'Support', 'KOR', 2002, FALSE, TRUE),
 
   -- DN Freecs (DN SOOPers)
-  ('DuDu',        'LCK', 'DN Freecs',      'Top',     'KOR', 2001, FALSE, TRUE),
-  ('Cuzz',        'LCK', 'DN Freecs',      'Jungle',  'KOR', 1999, FALSE, TRUE),
-  ('Ucal',        'LCK', 'DN Freecs',      'Mid',     'KOR', 2001, FALSE, TRUE),
-  ('deokdam',     'LCK', 'DN Freecs',      'ADC',     'KOR', 2000, FALSE, TRUE),
-  ('Bluffing',    'LCK', 'DN Freecs',      'Support', 'KOR', 2008, FALSE, TRUE),
+  ('DuDu',        'LCK', 'DN SOOPers',      'Top',     'KOR', 2001, FALSE, TRUE),
+  ('Cuzz',        'LCK', 'DN SOOPers',      'Jungle',  'KOR', 1999, FALSE, TRUE),
+  ('Ucal',        'LCK', 'DN SOOPers',      'Mid',     'KOR', 2001, FALSE, TRUE),
+  ('deokdam',     'LCK', 'DN SOOPers',      'ADC',     'KOR', 2000, FALSE, TRUE),
+  ('Bluffing',    'LCK', 'DN SOOPers',      'Support', 'KOR', 2008, FALSE, TRUE),
 
   -- HANJIN BRION
   ('Casting',     'LCK', 'BRION',          'Top',     'KOR', 2003, FALSE, TRUE),
