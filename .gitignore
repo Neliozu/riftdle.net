@@ -1,4 +1,12 @@
+# Dependencies
 node_modules/
-.vercel/
+
+# Local environment & Vercel config (never commit!)
 .env
 .env.*
+.vercel/
+
+# Local scratch / OS files
+seed_2027_starter.sql
+.DS_Store
+Thumbs.db

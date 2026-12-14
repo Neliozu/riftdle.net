@@ -111,12 +111,12 @@ INSERT INTO player_pool (player_name, league, team, role, nationality, birth_yea
   ('Taeyoon',     'LCK', 'KT Rolster',     'ADC',     'KOR', 2002, FALSE, TRUE),
   ('Kellin',      'LCK', 'KT Rolster',     'Support', 'KOR', 2001, FALSE, TRUE),
 
-  -- KIWOOM DRX
-  ('Haetae',      'LCK', 'DRX',            'Top',     'KOR', 2006, FALSE, TRUE),
-  ('Lucid',       'LCK', 'DRX',            'Jungle',  'KOR', 2005, TRUE,  TRUE), -- EWC 2026 (DK)
-  ('Scout',       'LCK', 'DRX',            'Mid',     'KOR', 1998, TRUE,  TRUE),
-  ('Viper',       'LCK', 'DRX',            'ADC',     'KOR', 2000, TRUE,  TRUE),
-  ('Duro',        'LCK', 'DRX',            'Support', 'KOR', 2002, TRUE,  TRUE), -- MSI & EWC 2025 (Gen.G)
+  -- KIWOOM KRX
+  ('Haetae',      'LCK', 'KRX',            'Top',     'KOR', 2006, FALSE, TRUE),
+  ('Lucid',       'LCK', 'KRX',            'Jungle',  'KOR', 2005, TRUE,  TRUE), -- EWC 2026 (DK)
+  ('Scout',       'LCK', 'KRX',            'Mid',     'KOR', 1998, TRUE,  TRUE),
+  ('Viper',       'LCK', 'KRX',            'ADC',     'KOR', 2000, TRUE,  TRUE),
+  ('Duro',        'LCK', 'KRX',            'Support', 'KOR', 2002, TRUE,  TRUE), -- MSI & EWC 2025 (Gen.G)
 
   -- BNK FEARX
   ('Thanatos',    'LCK', 'BNK FEARX',      'Top',     'KOR', 2004, FALSE, TRUE),

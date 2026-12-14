@@ -33,6 +33,7 @@ CREATE TABLE IF NOT EXISTS daily_results (
   puzzle_date DATE NOT NULL,
   won BOOLEAN NOT NULL,
   guess_count SMALLINT NOT NULL CHECK (guess_count BETWEEN 1 AND 8),
+  guesses TEXT[],
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   PRIMARY KEY (device_id, puzzle_date)
 );

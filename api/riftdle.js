@@ -46,6 +46,20 @@ async function getOrCreateStats(sql, deviceId) {
   return rows[0] || null;
 }
 
+let migrationPromise = null;
+function ensureMigrations(sql) {
+  if (!migrationPromise) {
+    migrationPromise = (async () => {
+      await sql`ALTER TABLE daily_results ADD COLUMN IF NOT EXISTS guesses TEXT[]`;
+      await sql`UPDATE player_pool SET team = 'KRX' WHERE team = 'DRX'`;
+    })().catch((err) => {
+      migrationPromise = null;
+      throw err;
+    });
+  }
+  return migrationPromise;
+}
+
 export default async function handler(req, res) {
   let sql;
   try {
@@ -58,6 +72,7 @@ export default async function handler(req, res) {
   const action = String(req.query.action || "");
 
   try {
+    await ensureMigrations(sql);
     // 1. Active players list
     if (req.method === "GET" && action === "players") {
       const players = await sql`
@@ -147,7 +162,7 @@ export default async function handler(req, res) {
       }
 
       const rows = await sql`
-        SELECT device_id, won, guess_count
+        SELECT device_id, won, guess_count, guesses
         FROM daily_results
         WHERE device_id = ${deviceId}
           AND puzzle_date = ${puzzleDate}::date
@@ -173,6 +188,11 @@ export default async function handler(req, res) {
       const puzzleDate = String(body.puzzle_date || "");
       const won = Boolean(body.won);
       const guessCount = Number(body.guess_count);
+      const rawGuesses = Array.isArray(body.guesses)
+        ? body.guesses
+            .filter((g) => typeof g === "string" && g.trim().length > 0 && g.length <= 64)
+            .slice(0, 8)
+        : null;
 
       if (
         !DEVICE_RE.test(deviceId) ||
@@ -185,8 +205,8 @@ export default async function handler(req, res) {
       }
 
       const inserted = await sql`
-        INSERT INTO daily_results (device_id, puzzle_date, won, guess_count)
-        VALUES (${deviceId}, ${puzzleDate}::date, ${won}, ${guessCount})
+        INSERT INTO daily_results (device_id, puzzle_date, won, guess_count, guesses)
+        VALUES (${deviceId}, ${puzzleDate}::date, ${won}, ${guessCount}, ${rawGuesses})
         ON CONFLICT (device_id, puzzle_date) DO NOTHING
         RETURNING device_id
       `;
